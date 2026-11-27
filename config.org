@@ -4310,7 +4310,7 @@ files. Needs the language server installing (unless done via [[sec:mason][Mason]
   (lsp-ltex-plus-enable-for-modes)
   :custom
   (lsp-ltex-plus-check-programming-languages t))
-;; (setq lsp-ltex-plus-version "18.7.0"))
+;; (setq lsp-ltex-plus-version "19.0.0"))
 
 #+END_SRC
 
@@ -6124,6 +6124,27 @@ also hide certain buffers I don't need to see often.
 
 + [[https://www.masteringemacs.org/article/demystifying-emacs-window-manager][Demystifying Emacs's Window Manager - Mastering Emacs]]
 + [[https://karthinks.com/software/emacs-window-management-almanac/][The Emacs Window Management Almanac | Karthinks]]
+
+* Elisp
+
+Both the [[info:elisp#Top][Elisp Reference]] and [[info:eintr#Top][Introduction to Programming in Emacs Lisp]] tutorial built-in to Emacs, which can be accessed
+from the ~info~ system (~C-h i~), are good places to start.
+
+** [[info:elispelem.info#Top][Emacs Lisp Elements]]
+<<sec:emacs-lisp-elements>>
+
+Written by prolific Emacs package author Protesilaos (Prot) and advocate the [[https://protesilaos.com/emacs/emacs-lisp-elements][Emacs Lisp Elements]] is another good
+reference.
+
+You can clone the [[https://github.com/protesilaos/emacs-lisp-elements][repository]] locally and as noted from ~dired~ with the cursor over ~elispelem.info~ hit ~M-x
+dired-do-info~ to read it natively.
+
+You can also set the following to have it added to the info system
+
+#+NAME: code-emacs-lisp-elements
+#+begin_src emacs-lisp :tangle init.el
+  (setq Info-additional-directory-list (append Info-additional-directory-list '("~/git/emacs-lisp-elements/")))
+#+end_src
 
 * Footer
 <<sec:footer>>
