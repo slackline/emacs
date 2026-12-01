@@ -35,16 +35,17 @@ package and configure it properly, I hope it will grow into a useful resource.
 
 There are a lot of excellent resources to help guide new Emacs users through the initial learning curve.
 
-| Resource                                     | Access in Emacs with...                     |
-|----------------------------------------------+---------------------------------------------|
-| [[https://www.gnu.org/software/emacs/tour/][Emacs Tutorial]]                               | ~C-h t~                                     |
-| [[https://www.gnu.org/software/emacs/manual/][Emacs Manual]]                                 | ~C-h r~                                     |
-| Info pages for installed packages            | ~C-h i~                                     |
-| Display local help for point (of cursor)     | ~C-h .~                                     |
-| Manuals for packages                         | ~C-h R~ and search for package              |
-| [[https://www.gnu.org/software/emacs/manual/html_node/eintr/index.html][An Introduction to Programming in Emacs Lisp]] |                                             |
-| [[https://www.gnu.org/software/emacs/documentation.html][Emacs Lisp Reference]]                         |                                             |
-| [[https://www.masteringemacs.org/][Mastering Emacs]]                              | N/A -website and book from Mickey Peterson. |
+| Resource                                     | Access in Emacs with...                                                        |
+|----------------------------------------------+--------------------------------------------------------------------------------|
+| [[https://www.gnu.org/software/emacs/tour/][Emacs Tutorial]]                               | ~C-h t~                                                                        |
+| [[https://www.gnu.org/software/emacs/manual/][Emacs Manual]]                                 | ~C-h r~                                                                        |
+| Info pages for installed packages            | ~C-h i~                                                                        |
+| Display local help for point (of cursor)     | ~C-h .~                                                                        |
+| Manuals for packages                         | ~C-h R~ and search the [[help:info][info]] system for packages                                |
+| [[https://protesilaos.com/emacs/emacs-lisp-elements][Emacs Lisp Elements]]                          | A useful resource from a prolific Emacs author, see [[sec:emacs-lisp-elements][here]] for more information. |
+| [[https://www.gnu.org/software/emacs/manual/html_node/eintr/index.html][An Introduction to Programming in Emacs Lisp]] |                                                                                |
+| [[https://www.gnu.org/software/emacs/documentation.html][Emacs Lisp Reference]]                         |                                                                                |
+| [[https://www.masteringemacs.org/][Mastering Emacs]]                              | N/A -website and book from Mickey Peterson.                                    |
 
 Feedback is welcome, please create an [[https://codeberg.org/slackline/emacs/issues][issue]] on the Codeberg repository and I'll pick it up.
 
@@ -1992,6 +1993,14 @@ Sources of some of the options are linked below.
 
 There are a lot of org-based packages and extensions, those that are minor tweaks are in sub-sections below, major
 things such as [[sec:org-roam][org-roam]] and [[sec:org-gtd][org-gtd]] have their own sections which follow.
+
+*** Org Tables
+<<sec:org-tables>>
+
++ [[https://emacs.stackexchange.com/a/78965][How to not auto-fill tables]]
++ [[https://jherrlin.github.io/posts/emacs-orgmode-tables/][Emacs Org mode tables | jherrlin]]
++ [[https://sachachua.com/blog/2015/01/getting-data-org-mode-tables/][Getting data from Org Mode tables :: Sacha Chua]]
++ [[https://yiufung.net/post/org-mode-hidden-gems-pt2/][Org-mode Hidden Gems - 02 Tables]]
 
 *** Org Analyzer
 <<sec:org-analyzer>>
