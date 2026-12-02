@@ -4243,7 +4243,7 @@ Language servers I've installed with varying success (see [[https://github.com/d
   (latex-mode . lsp-deferred)
   (markdown-mode . lsp-deferred)
   (markdown-ts-mode . lsp-deferred)
-  (org-mode . lsp-deferred)
+  ;; (org-mode . lsp-deferred)
   (python-mode . lsp-deferred)
   (python-ts-mode . lsp-deferred)
   (r-ts-mode . lsp-deferred)
@@ -4302,10 +4302,10 @@ files. Needs the language server installing (unless done via [[sec:mason][Mason]
 #+BEGIN_SRC emacs-lisp :tangle init.el
 (use-package lsp-ltex-plus
   :ensure t
-  :after (lsp-mode)
-  :hook
-  (forge-post-mode . (lambda () (require 'lsp-ltex-plus) (lsp)))
-  (org-mode . (lambda () (require 'lsp-ltex-plus) (lsp)))
+  :after lsp-mode
+  ;; :hook
+  ;; (forge-post-mode . (lambda () (require 'lsp-ltex-plus) (lsp)))
+  ;; (org-mode . (lambda () (require 'lsp-ltex-plus) (lsp)))
   :init
   (lsp-ltex-plus-enable-for-modes)
   :custom
@@ -6574,6 +6574,7 @@ Things I've come across but not implemented yet that might be useful one day.
 
 [[https://github.com/yibie/excali-mode][excali-mode]] leverages the newer ~canvas~ functionality of Emacs >=32 to allow you to easily open, edit and save
 [[https://excalidraw.com][Excalidraw]] drawings in Emacs.
+
 *** markdown-ts-appear
 <<sec:markdown-ts-appear>>
 

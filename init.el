@@ -1550,39 +1550,39 @@ Routine")
   :after python-mode
   :bind
   (:map python-mode-map
-    ("C-c p t" . python-pytest-dispatch))
+        ("C-c p t" . python-pytest-dispatch))
   (:map python-ts-mode-map
-    ("C-c p t" . python-pytest-dispatch)))
+        ("C-c p t" . python-pytest-dispatch)))
 (with-eval-after-load 'python-pytest
   (transient-append-suffix
     'python-pytest-dispatch
     '(0)
     ["Regression Tests"
-      ;; ("-r" "Reset regression tests" "--regtest-reset")
-      ("--su" "Reset Syrupy snapshot" "--snapshot-update")
-      ("--tee" "Print results" "--regtest-tee")
-      ("--nodiff" "Suppress output" "--regtest-nodiff")
-      ("--endings" "Do not strip whitespaces at end of recorded lines" "--regtest-consider-line-endings")
-      ])
+     ;; ("-r" "Reset regression tests" "--regtest-reset")
+     ("--su" "Reset Syrupy snapshot" "--snapshot-update")
+     ("--tee" "Print results" "--regtest-tee")
+     ("--nodiff" "Suppress output" "--regtest-nodiff")
+     ("--endings" "Do not strip whitespaces at end of recorded lines" "--regtest-consider-line-endings")
+     ])
   (transient-append-suffix
     'python-pytest-dispatch
     '(0)
     ["Profiling"
-      ("-P" "Generate profiling information" "--profile")
-      ("--profile-svg" "Generate profiling graph" "--profile-svg")
-      ("--pstats-dir" "Configure the dump directory of profile data files" "--pstats-dir")
-      ("--element-number" "Defines how many elements will display in a result" "--element-number")
-      ("--strip-dirs" "Configure to show/hide the leading path information from file names" "--strip-dirs")
-      ])
+     ("-P" "Generate profiling information" "--profile")
+     ("--profile-svg" "Generate profiling graph" "--profile-svg")
+     ("--pstats-dir" "Configure the dump directory of profile data files" "--pstats-dir")
+     ("--element-number" "Defines how many elements will display in a result" "--element-number")
+     ("--strip-dirs" "Configure to show/hide the leading path information from file names" "--strip-dirs")
+     ])
   (transient-append-suffix
     'python-pytest-dispatch
     '(0)
     ["Matplotlib Plugin"
-      ("--mpl" "Enable comparison of matplotlib figures to reference files" "--mpl")
-      ("--generate-path" "Path to generate baseline images" "--mpl-generate-path tests/__mpl_snapshots__")
-      ("--html" "Generate summary report in HTML" "--mpl-generate-summary html")
-      ("--json" "Generate summary report in JSON" "--mpl-generate-summary json")
-      ]))
+     ("--mpl" "Enable comparison of matplotlib figures to reference files" "--mpl")
+     ("--generate-path" "Path to generate baseline images" "--mpl-generate-path tests/__mpl_snapshots__")
+     ("--html" "Generate summary report in HTML" "--mpl-generate-summary html")
+     ("--json" "Generate summary report in JSON" "--mpl-generate-summary json")
+     ]))
 
 (use-package ruff-format
   :ensure t
@@ -1724,7 +1724,7 @@ current buffer, killing it."
   (latex-mode . lsp-deferred)
   (markdown-mode . lsp-deferred)
   (markdown-ts-mode . lsp-deferred)
-  (org-mode . lsp-deferred)
+  ;; (org-mode . lsp-deferred)
   (python-mode . lsp-deferred)
   (python-ts-mode . lsp-deferred)
   (r-ts-mode . lsp-deferred)
@@ -1753,10 +1753,10 @@ current buffer, killing it."
 
 (use-package lsp-ltex-plus
   :ensure t
-  :after (lsp-mode)
-  :hook
-  (forge-post-mode . (lambda () (require 'lsp-ltex-plus) (lsp)))
-  (org-mode . (lambda () (require 'lsp-ltex-plus) (lsp)))
+  :after lsp-mode
+  ;; :hook
+  ;; (forge-post-mode . (lambda () (require 'lsp-ltex-plus) (lsp)))
+  ;; (org-mode . (lambda () (require 'lsp-ltex-plus) (lsp)))
   :init
   (lsp-ltex-plus-enable-for-modes)
   :custom
