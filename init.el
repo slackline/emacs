@@ -49,7 +49,7 @@
 (use-package emacs
   :custom
   (add-to-list 'load-path "~/.config/emacs/elpa/") ; Local LISP
-  (browse-url-generic-program "librewolf")
+  (browse-url-generic-program "firefox")
   (confirm-kill-processes nil) ; Stop confirming the killing of processes
   (custom-file "~/.config/emacs/custom.el")
   (delete-selection-mode t)
@@ -468,27 +468,26 @@ Version 2015-07-27"
   "s-l h"         "Doc/Describe"
   "s-l r"         "Refactor"
   "s-l w"         "Session")
-(with-eval-after-load 'lsp
-  (which-key-add-key-based-replacements
-   "s-l"           "LSP"
-   "s-l ="         "LSP Format"
-   "s-l F"         "LSP Workspace"
-   "s-l G"         "LSP Peek"
-   "s-l T"         "LSP Treemacs/UI"
-   "s-l a"         "LSP Execute/highlight"
-   "s-l g"         "LSP Find"
-   "s-l h"         "LSP Doc/Describe"
-   "s-l r"         "LSP Refactor"
-   "s-l w"         "LSP Session"))
-(with-eval-after-load 'gud (which-key-add-key-based-replacements gud-key-prefix "gud")
-                      (with-eval-after-load 'page-ext
-                        (which-key-add-key-based-replacements "C-x C-p" "page-extras"))
-                      ;; Org-mode provides some additional prefix-keys in `org-mode-map'.
-                      (with-eval-after-load 'org
-                        (which-key-add-keymap-based-replacements org-mode-map
-                          "C-c \""  "org-plot"
-                          "C-c C-v" "org-babel"
-                          "C-c C-x" "org-extra-commands")))
+(with-eval-after-load 'lsp-mode
+  (which-key-add-keymap-based-replacements lsp-command-map
+    "=" "LSP Format"
+    "F" "LSP Workspace"
+    "G" "LSP Peek"
+    "T" "LSP Treemacs/UI"
+    "a" "LSP Execute/highlight"
+    "g" "LSP Find"
+    "h" "LSP Doc/Describe"
+    "r" "LSP Refactor"
+    "w" "LSP Session"))
+(with-eval-after-load 'gud (which-key-add-key-based-replacements gud-key-prefix "gud"))
+(with-eval-after-load 'page-ext
+  (which-key-add-key-based-replacements "C-x C-p" "page-extras"))
+;; Org-mode provides some additional prefix-keys in `org-mode-map'.
+(with-eval-after-load 'org
+  (which-key-add-keymap-based-replacements org-mode-map
+    "C-c \""  "org-plot"
+    "C-c C-v" "org-babel"
+    "C-c C-x" "org-extra-commands"))
 
 (use-package helpful
   :ensure t
@@ -521,7 +520,7 @@ Version 2015-07-27"
      ("~/work/git/" . 3)))
   ;; Don't want auto-fill-mode enabled for the following modes, probably a smarter way of doing this under :hooks
   ;; perhaps?
-  (remove-hook 'git-commit-mode #'turn-on-auto-fill)
+  (remove-hook 'git-c1ommit-mode #'turn-on-auto-fill)
   (remove-hook 'forge-post-mode #'turn-on-auto-fill)
   :config
   (add-to-list 'after-save-hook 'magit-after-save-refresh-status t)
@@ -535,12 +534,12 @@ Version 2015-07-27"
   ;; :hook
   :bind (:map magit-mode-map (("C-c m C" . magit-clone)
                               ("C-c m B" . magit-clone-bare)
-                              ("C-c m F" . magit-pull-from-upstream)
-                              ("C-c m P" . magit-push-current-to-upstream)
-                              ("C-c m R" . magit-file-rename)
-                              ("C-c m f" . forge-pull)
-                              ("C-c m d r" . magit-diff-range)
-                              ("C-c m d s" . magit-diff-staged)
+                              ;; ("C-c m F" . magit-pull-from-upstream)
+                              ;; ("C-c m P" . magit-push-current-to-upstream)
+                              ;; ("C-c m R" . magit-file-rename)
+                              ;; ("C-c m f" . forge-pull)
+                              ;; ("C-c m d r" . magit-diff-range)
+                              ;; ("C-c m d s" . magit-diff-staged)
                               ("C-c m l l" . magit-log)
                               ("C-c m l f" . magit-log-buffer-file)
                               ("C-c m l o" . magit-log-other))))

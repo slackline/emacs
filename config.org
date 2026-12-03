@@ -301,7 +301,7 @@ computer code (~.elc~) which can be loaded quicker. There are a couple of option
 compiling as I got fed up of these being thrust into the foreground. I don't currently use either of these but keep them
 hanging around in case I change my mind so I don't have to dig through my Git history to find the configuration.
 
-*** ~auto-compile~
+*** auto-compile
 <<sec:auto-compile>>
 
 Not currently tangled.
@@ -318,7 +318,7 @@ Not currently tangled.
     (compilation-finish-functions (lambda (buf strg) (kill-buffer buf))))
 #+END_SRC
 
-*** ~compile-angle~
+*** compile-angel
 
 The [[https://github.com/jamescherti/compile-angel.el][~compile-angel~]] package seeks to improve on ~auto-compile~.
 
@@ -361,7 +361,7 @@ bars.
 (use-package emacs
   :custom
   (add-to-list 'load-path "~/.config/emacs/elpa/") ; Local LISP
-  (browse-url-generic-program "librewolf")
+  (browse-url-generic-program "firefox")
   (confirm-kill-processes nil) ; Stop confirming the killing of processes
   (custom-file "~/.config/emacs/custom.el")
   (delete-selection-mode t)
@@ -1066,27 +1066,26 @@ A [[https://gist.github.com/mmarshall540/a12f95ab25b1941244c759b1da24296d][Gist 
   "s-l h"         "Doc/Describe"
   "s-l r"         "Refactor"
   "s-l w"         "Session")
-(with-eval-after-load 'lsp
-  (which-key-add-key-based-replacements
-   "s-l"           "LSP"
-   "s-l ="         "LSP Format"
-   "s-l F"         "LSP Workspace"
-   "s-l G"         "LSP Peek"
-   "s-l T"         "LSP Treemacs/UI"
-   "s-l a"         "LSP Execute/highlight"
-   "s-l g"         "LSP Find"
-   "s-l h"         "LSP Doc/Describe"
-   "s-l r"         "LSP Refactor"
-   "s-l w"         "LSP Session"))
-(with-eval-after-load 'gud (which-key-add-key-based-replacements gud-key-prefix "gud")
-                      (with-eval-after-load 'page-ext
-                        (which-key-add-key-based-replacements "C-x C-p" "page-extras"))
-                      ;; Org-mode provides some additional prefix-keys in `org-mode-map'.
-                      (with-eval-after-load 'org
-                        (which-key-add-keymap-based-replacements org-mode-map
-                          "C-c \""  "org-plot"
-                          "C-c C-v" "org-babel"
-                          "C-c C-x" "org-extra-commands")))
+(with-eval-after-load 'lsp-mode
+  (which-key-add-keymap-based-replacements lsp-command-map
+    "=" "LSP Format"
+    "F" "LSP Workspace"
+    "G" "LSP Peek"
+    "T" "LSP Treemacs/UI"
+    "a" "LSP Execute/highlight"
+    "g" "LSP Find"
+    "h" "LSP Doc/Describe"
+    "r" "LSP Refactor"
+    "w" "LSP Session"))
+(with-eval-after-load 'gud (which-key-add-key-based-replacements gud-key-prefix "gud"))
+(with-eval-after-load 'page-ext
+  (which-key-add-key-based-replacements "C-x C-p" "page-extras"))
+;; Org-mode provides some additional prefix-keys in `org-mode-map'.
+(with-eval-after-load 'org
+  (which-key-add-keymap-based-replacements org-mode-map
+    "C-c \""  "org-plot"
+    "C-c C-v" "org-babel"
+    "C-c C-x" "org-extra-commands"))
 
 #+END_SRC
 
@@ -1166,7 +1165,7 @@ literally everything under Git version control.
        ("~/work/git/" . 3)))
     ;; Don't want auto-fill-mode enabled for the following modes, probably a smarter way of doing this under :hooks
     ;; perhaps?
-    (remove-hook 'git-commit-mode #'turn-on-auto-fill)
+    (remove-hook 'git-c1ommit-mode #'turn-on-auto-fill)
     (remove-hook 'forge-post-mode #'turn-on-auto-fill)
     :config
     (add-to-list 'after-save-hook 'magit-after-save-refresh-status t)
@@ -1180,12 +1179,12 @@ literally everything under Git version control.
     ;; :hook
     :bind (:map magit-mode-map (("C-c m C" . magit-clone)
                                 ("C-c m B" . magit-clone-bare)
-                                ("C-c m F" . magit-pull-from-upstream)
-                                ("C-c m P" . magit-push-current-to-upstream)
-                                ("C-c m R" . magit-file-rename)
-                                ("C-c m f" . forge-pull)
-                                ("C-c m d r" . magit-diff-range)
-                                ("C-c m d s" . magit-diff-staged)
+                                ;; ("C-c m F" . magit-pull-from-upstream)
+                                ;; ("C-c m P" . magit-push-current-to-upstream)
+                                ;; ("C-c m R" . magit-file-rename)
+                                ;; ("C-c m f" . forge-pull)
+                                ;; ("C-c m d r" . magit-diff-range)
+                                ;; ("C-c m d s" . magit-diff-staged)
                                 ("C-c m l l" . magit-log)
                                 ("C-c m l f" . magit-log-buffer-file)
                                 ("C-c m l o" . magit-log-other))))
