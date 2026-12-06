@@ -1,0 +1,148 @@
+# -*- mode: snippet -*-
+# name: pre-commit
+# key: pc
+# group: definitions
+# --
+ci:
+  autofix_prs: true
+  autofix_commit_msg: "[pre-commit.ci] Fixing issues with pre-commit"
+  autoupdate_schedule: monthly
+  autoupdate_commit_msg: "[pre-commit.ci] pre-commit-autoupdate"
+  skip: [pylint, pytest] # Optionally list ids of hooks to skip on CI
+
+exclude: |
+  \.ambr$|
+  \.spm$|
+  ^.cruft.json$|
+  ^.copier-answers.yml$|
+  ^tests/resources/.*$|
+  __snapshots__/.*$
+
+repos:
+  - repo: https://github.com/adamchainz/blacken-docs
+    rev: "1.20.0"
+    hooks:
+      - id: blacken-docs
+        additional_dependencies: [black==24.*]
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: "v6.0.0"
+    hooks:
+      - id: check-added-large-files
+        args: ["--maxkb=18384"]
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: check-symlinks
+      - id: check-yaml
+        args: ["--unsafe"] # Required because of line 57 in mkdocs.yml which enables mermaid diagrams
+      - id: debug-statements
+      - id: end-of-file-fixer
+        types: [python, yaml, markdown]
+        exclude: ^(tests/resources|tests/__snapshots__)/.*$
+      - id: mixed-line-ending
+        types: [python, yaml, markdown]
+        exclude: ^(tests/resources|tests/__snapshots__)/.*$
+      - id: name-tests-test
+        args: ["--pytest-test-first"]
+      - id: no-commit-to-branch
+      - id: requirements-txt-fixer
+      - id: trailing-whitespace
+        types: [python, yaml, markdown]
+        exclude: ^(tests/resources|tests/__snapshots__)/.*$
+
+  - repo: https://github.com/pre-commit/pygrep-hooks
+    rev: "v1.10.0"
+    hooks:
+      - id: rst-backticks
+      - id: rst-directive-colons
+      - id: rst-inline-touching-normal
+
+  - repo: https://github.com/rbubley/mirrors-prettier
+    rev: "v3.9.10"
+    hooks:
+      - id: prettier
+        types_or: [yaml]
+        args: [--prose-wrap=always]
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: "v0.17.3"
+    hooks:
+      - id: ruff-check
+        args: ["--fix", "--show-fixes", "--exit-non-zero-on-fix"]
+      - id: ruff-format
+
+  - repo: https://github.com/codespell-project/codespell
+    rev: "v2.4.3"
+    hooks:
+      - id: codespell
+        additional_dependencies:
+          - tomli; python_version<'3.11'
+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: "v0.11.0.1-1"
+    hooks:
+      - id: shellcheck
+
+  - repo: local
+    hooks:
+      - id: disallow-caps
+        name: Disallow improper capitalization
+        language: pygrep
+        entry: PyBind|Numpy|Cmake|CCache|Github|PyTest
+        exclude: .pre-commit-config.yaml
+
+  - repo: https://github.com/abravalheri/validate-pyproject
+    rev: "v0.27"
+    hooks:
+      - id: validate-pyproject
+        additional_dependencies: ["validate-pyproject-schema-store[all]"]
+
+  - repo: https://github.com/python-jsonschema/check-jsonschema
+    rev: "0.39.0"
+    hooks:
+      - id: check-dependabot
+      - id: check-github-workflows
+      - id: check-readthedocs
+
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: v0.24.0
+    hooks:
+      - id: markdownlint-cli2
+        args: []
+
+  - repo: https://github.com/numpy/numpydoc
+    rev: v1.11.0
+    hooks:
+      - id: numpydoc-validation
+        exclude: "notebooks/"
+
+  - repo: local
+    hooks:
+      - id: pylint
+        args: ["--rcfile=.pylint.toml"]
+        name: Pylint
+        entry: python -m pylint
+        language: system
+        files: \.py$
+
+  - repo: local
+    hooks:
+      - id: pytest
+        name: Pytest (testmon)
+        entry: pytest -vv --testmon --no-cov
+        language: system
+        files: \.py$
+
+  - repo: local
+    hooks:
+      - id: ty
+        name: Type Checking (ty)
+        entry: ty check --output-format concise src/afmslicer/ tests/
+        language: system
+        files: \.py$
+
+  # - repo: https://github.com/astral-sh/ty-pre-commit
+  #   # ty version.
+  #   rev: v1.1.0
+  #   hooks:
+  #     - id: ty
