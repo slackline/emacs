@@ -6333,6 +6333,11 @@ Codeberg Pages once I've sussed those out).
 + [[https://www.jamescherti.com/essential-emacs-packages/][Must-have Emacs Packages for Efficient Software Development and Text Editing | James Cherti]]
 + [[https://github.com/emacs-tw/awesome-emacs][awesome-emacs: A community driven list of useful Emacs packages, libraries and other items.]]
 
+** Tutorials
+
++ [[https://www.youtube.com/playlist?list=PLMmhTdy0v7ps][Emacs from Zero]]
++ [[https://systemcrafters.net/guides/][System Crafters]]
+
 ** Assistance
 
 I'm still learning and had to ask questions to get to where I am. Here are the helpful people who assisted me.
