@@ -50,6 +50,8 @@
   :custom
   (add-to-list 'load-path "~/.config/emacs/elpa/") ; Local LISP
   (browse-url-generic-program "firefox")
+  (completion-eager-display t)
+  (completion-eager-update t)
   (confirm-kill-processes nil) ; Stop confirming the killing of processes
   (custom-file "~/.config/emacs/custom.el")
   (delete-selection-mode t)
@@ -1614,6 +1616,14 @@ Routine")
 (add-hook 'python-ts-mode-hook 'ruff-format-on-save-mode)
 (add-hook 'python-ts-mode-hook 'uv-mode)
 
+(with-eval-after-load 'lsp-mode
+  (lsp-register-client
+   (make-lsp-client
+    :new-connection (lsp-stdio-connection
+                     '("clice" "serve"))
+    :major-modes '(c-mode c-ts-mode c++-mode c++-ts-mode)
+    :server-id 'clice)))
+
 (use-package sqlite-mode
   :custom
   (defun ns/sqlite-view-file-magically ()
@@ -1711,6 +1721,7 @@ current buffer, killing it."
   (R-mode . lsp-deferred)
   (bash-mode . lsp-deferred)
   (bash-ts-mode . lsp-deferred)
+  (c-mode . lsp-deferred)
   ;; (dockerfile-mode . lsp-deferred)
   (ess-r-mode . lsp-deferred)
   (gfm-mode . lsp-deferred)

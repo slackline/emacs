@@ -362,6 +362,8 @@ bars.
   :custom
   (add-to-list 'load-path "~/.config/emacs/elpa/") ; Local LISP
   (browse-url-generic-program "firefox")
+  (completion-eager-display t)
+  (completion-eager-update t)
   (confirm-kill-processes nil) ; Stop confirming the killing of processes
   (custom-file "~/.config/emacs/custom.el")
   (delete-selection-mode t)
@@ -3862,6 +3864,24 @@ activated so I've gone through and added hooks for that too, but also add them h
 
 #+END_SRC
 
+*** C Mode
+<<sec:c>>
+
+I don't write any C but have occasional needs to read code. I found [[https://docs.clice.io/clice/][clice]] and installed with [[sec:mason][Mason]]. It then needs
+configuring with [[https://docs.clice.io/clice/guide/editors#emacs][Emacs]], and since I use [[sec:lsp-mode][LSP Mode]] I came up with the following.
+
+#+NAME: code-c
+#+BEGIN_SRC emacs-lisp :tangle init.el
+(with-eval-after-load 'lsp-mode
+  (lsp-register-client
+   (make-lsp-client
+    :new-connection (lsp-stdio-connection
+                     '("clice" "serve"))
+    :major-modes '(c-mode c-ts-mode c++-mode c++-ts-mode)
+    :server-id 'clice)))
+
+#+END_SRC
+
 *** Rust Mode
 <<sec:rust>>
 
@@ -4230,6 +4250,7 @@ Language servers I've installed with varying success (see [[https://github.com/d
   (R-mode . lsp-deferred)
   (bash-mode . lsp-deferred)
   (bash-ts-mode . lsp-deferred)
+  (c-mode . lsp-deferred)
   ;; (dockerfile-mode . lsp-deferred)
   (ess-r-mode . lsp-deferred)
   (gfm-mode . lsp-deferred)
@@ -6259,6 +6280,7 @@ Codeberg Pages once I've sussed those out).
 + [[https://karthinks.com/software/even-more-batteries-included-with-emacs/][Even More Batteries Included with Emacs | Karthinks]]
 + [[https://rossabaker.com/blog/underappreciated-emacs-built-ins/][Ross A. Baker: Underappreciated Emacs built-ins]]
 + [[https://www.rahuljuliato.com/posts/emacs-31-around-the-corner][Emacs 31 Is Around the Corner: The Changes I'm Already Daily Driving | Rahul's Blog]]
++ [[https://s.conao3.com/blog/2026/26ed0f][Seven fun new features in Emacs 31, shown in screenshots - Conao3 Notes]]
 
 ** Performance
 
