@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: quote block with caption
+# key: <q
+# --
+#+CAPTION: $1
+#+begin_quote$2
+$0
+#+end_quote

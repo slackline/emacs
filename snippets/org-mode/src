@@ -1,5 +1,5 @@
 # -*- mode: snippet -*-
-# name: src-bloc
+# name: src
 # key: src
 # expand-env: ((yas-indent-line 'fixed))
 # group: org-mode

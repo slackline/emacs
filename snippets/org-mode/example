@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: example block with caption
+# key: <e
+# --
+#+CAPTION: $1
+#+begin_example$2
+$0
+#+end_example
