@@ -732,11 +732,14 @@ Version 2015-07-27"
   (org-confirm-babel-evaluate nil)
   (org-startup-within-inline-images t)
   (org-todo-keywords
-   '((sequence "TODO(t)" "IN-PROGRESS(i@/!)" "BLOCKED(b@)"  "|" "DONE(d!)" "WONT-DO(w@/!)")))
+   '((sequence "TODO(t)" "IN-PROGRESS(i@/!)" "NEXT(n)" "BLOCKED(b@)" "WAITING(w)" "SOMEDAY(s)" "|" "DONE(d!)" "WONT-DO(w@/!)")))
   (org-todo-keyword-faces
    '(("TODO" . (:foreground "GoldenRod" :weight bold))
      ("IN-PROGRESS" . (:foreground "Cyan" :weight bold))
+     ("NEXT" . (:foreground "Magenta" :weight bold))
      ("BLOCKED" . (:foreground "Red" :weight bold))
+     ("WAITING" . (:foreground "Orange" :weight bold))
+     ("SOMEDAY" . (:foreground "Pink" :weight bold))
      ("DONE" . (:foreground "LimeGreen" :weight bold))
      ("WONT-DO" . (:foreground "DarkViolet" :weight bold))))
   ;; Disable electric-indent-mode in org buffers
@@ -744,6 +747,11 @@ Version 2015-07-27"
   (org-mode . (lambda () (electric-indent-local-mode 0)))
   (org-mode . (lambda () (org-rainbow-tags-mode 1)))
   (org-mode . (lambda () (add-hook 'after-save-hook #'ns/org-babel-tangle-on-save))))
+
+(use-package org-better-agenda
+  :ensure t
+  :bind
+  (("C-c a" . org-better-agenda)))
 
 (use-package org-analyzer
   :ensure t)

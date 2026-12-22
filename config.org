@@ -1977,11 +1977,14 @@ Sources of some of the options are linked below.
   (org-confirm-babel-evaluate nil)
   (org-startup-within-inline-images t)
   (org-todo-keywords
-   '((sequence "TODO(t)" "IN-PROGRESS(i@/!)" "BLOCKED(b@)"  "|" "DONE(d!)" "WONT-DO(w@/!)")))
+   '((sequence "TODO(t)" "IN-PROGRESS(i@/!)" "NEXT(n)" "BLOCKED(b@)" "WAITING(w)" "SOMEDAY(s)" "|" "DONE(d!)" "WONT-DO(w@/!)")))
   (org-todo-keyword-faces
    '(("TODO" . (:foreground "GoldenRod" :weight bold))
      ("IN-PROGRESS" . (:foreground "Cyan" :weight bold))
+     ("NEXT" . (:foreground "Magenta" :weight bold))
      ("BLOCKED" . (:foreground "Red" :weight bold))
+     ("WAITING" . (:foreground "Orange" :weight bold))
+     ("SOMEDAY" . (:foreground "Pink" :weight bold))
      ("DONE" . (:foreground "LimeGreen" :weight bold))
      ("WONT-DO" . (:foreground "DarkViolet" :weight bold))))
   ;; Disable electric-indent-mode in org buffers
@@ -1994,6 +1997,23 @@ Sources of some of the options are linked below.
 
 There are a lot of org-based packages and extensions, those that are minor tweaks are in sub-sections below, major
 things such as [[sec:org-roam][org-roam]] and [[sec:org-gtd][org-gtd]] have their own sections which follow.
+
+*** Org Agenda
+<<sec:org-agenda>>
+
+**** org-better-agenda
+<<sec:org-better-agenda>>
+
+[[https://github.com/Jovlang/org-better-agenda][org-better-agenda]]
+
+#+NAME: code-org-better-agenda
+#+BEGIN_SRC emacs-lisp :tangle init.el
+(use-package org-better-agenda
+  :ensure t
+  :bind
+  (("C-c a" . org-better-agenda)))
+
+#+END_SRC
 
 *** Org Tables
 <<sec:org-tables>>
@@ -2051,7 +2071,6 @@ and of itself).
   :hook (org-mode . burnish-mode))
 
 #+END_SRC
-
 
 *** Org Links
 <<sec:org-links>>
