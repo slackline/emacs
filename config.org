@@ -2445,8 +2445,10 @@ configured for [[sec:org-mode][org-mode]] so that this file is both tangled and 
 Charles Choi [[https://sfba.social/@kickingvegas/115663448568105955][shared]] this excellent snippet for converting [[http://yummymelon.com/devnull/import-markdown-to-org-with-the-clipboard-in-emacs.html][Markdown to Org-mode on the fly]]. It requires having ~pandoc~
 installed to do the work but that isn't a problem for me as I have it on most systems.
 
+Not tangled, see instead [[sec:as-org][as-org]].
+
 #+NAME: code-markdown-to-org
-#+BEGIN_SRC emacs-lisp :tangle init.el
+#+BEGIN_SRC emacs-lisp :tangle no
 (defun ns/yank-markdown-as-org ()
   "Yank Markdown text as Org.
 
@@ -2470,8 +2472,10 @@ and convert it to Org using the pandoc utility."
 Subsequently Charles Choi found an old [[https://mbork.pl/2021-05-02_Org-mode_to_Markdown_via_the_clipboard][post from Marcin Borkowski]] which does the opposite and converts an Org-mode
 region to Markdown in the system clipboard.
 
+Not tangled, see instead [[sec:as-org][as-org]].
+
 #+NAME: code-org-to-markdown
-#+BEGIN_SRC emacs-lisp :tangle init.el
+#+BEGIN_SRC emacs-lisp :tangle no
 (defun ns/org-copy-region-as-markdown ()
   "Copy the region (in Org) to the system clipboard as Markdown."
   (interactive)
@@ -3443,6 +3447,25 @@ A useful article from one of the authors is [[https://rahuljuliato.com/posts/mar
 (use-package md-ts-mode
   :ensure t
   :after (markdown-mode))
+
+#+END_SRC
+
+**** as-org
+<<sec:as-org>>
+
+[[https://github.com/agzam/as-org.el][as-org]] allows editing of [[sec:markdown][Markdown]] files in [[sec:orgmode][Orgmode]]. From a ~.md~ file run ~M-x as-org~ and a mirror buffer will open up
+allowing you to edit the same text in [[sec:orgmode][Orgmode]]. When done commit back (~C-c C-c~) and the changes are converted to
+Markdown.
+
+Depends on [[sec:treesitter][Treesitter]] and requires the ~markdown~ and ~markdown-inline~ grammars which can be installed after the
+package with ~M-x as-org-md-install-grammars~.
+
+#+NAME: code-as-org
+#+BEGIN_SRC emacs-lisp :tangle init.el
+(use-package as-org
+  :ensure t
+  :config
+  (as-org-yank-mode 1))
 
 #+END_SRC
 
@@ -4479,7 +4502,7 @@ project, at least until you switch to a different project."
 #+END_SRC
 
 ** Tree Sitter
-<<sec:TreeSitter>>
+<<sec:treesitter>>
 
 [[https://tree-sitter.github.io/tree-sitter/][Tree-sitter]] is a "magic" tool that performs incremental parsing to build concrete syntax trees as files are
 edited. [[https://www.gnu.org/software/emacs/manual/html_node/elisp/Language-Grammar.html][treesit.el]] is built-in to Emacs since 29.1, older versions required [[https://github.com/emacs-tree-sitter/elisp-tree-sitter][tree-sitter.el]].
