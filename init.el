@@ -2197,9 +2197,18 @@ code-vs-text is handled appropriately."
   :ensure t
   :hook (prog-mode . rainbow-delimiters-mode))
 
-(use-package rainbow-mode
-  :ensure t
-  :hook (prog-mode . rainbow-mode))
+(use-package colorful-mode
+  :diminish
+  :ensure
+  :custom
+  (colorful-use-indicator t)
+  (colorful-only-strings 'only-prog)
+  (css-fontify-colors nil)
+  :hook
+  (lsp-managed-mode . colorful-lsp-mode)
+  :config
+  (global-colorful-mode t)
+  (add-to-list 'global-colorful-modes 'helpful-mode))
 
 (use-package centaur-tabs
   :ensure t

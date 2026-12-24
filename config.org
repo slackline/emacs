@@ -50,7 +50,7 @@ There are a lot of excellent resources to help guide new Emacs users through the
 Feedback is welcome, please create an [[https://codeberg.org/slackline/emacs/issues][issue]] on the Codeberg repository and I'll pick it up.
 
 * On Configuration with use-package
-<<sec:conf-use-package>>
+<<sec:use-package>>
 
 Currently I use the built-in [[https://www.gnu.org/software/emacs/manual/html_mono/use-package.html][use-package]] and in re-writing this document have sought to adhere to the advice on [[https://batsov.com/articles/2025/04/17/using-use-package-the-right-way/][Using use-package the right way]].
 
@@ -1017,7 +1017,7 @@ undo buffer history]] was insightful too.
 *TODO* Sort this section out!
 
 [[https://github.com/justbur/emacs-which-key][which-key]] (now part of Emacs core) is a minor mode which pops up a buffer to show what "which key", if pressed next,
-will do. Its incredibly useful and should be enabled by default on all systems. However, as noted above on [[sec:conf-use-package][configuring
+will do. Its incredibly useful and should be enabled by default on all systems. However, as noted above on [[sec:use-package][configuring
 use-package]] keys should be bound with ~(desc . command)~ to include a description as to what they do, otherwise you end
 up with a lot of ~prefix~ and its value disappears.
 
@@ -2521,7 +2521,7 @@ a relatively new kid on the blog but reading the authors [[https://strah.net/pos
 I will have to work out how to build the site in [[https://codeberg.org][Codeberg]] pages automatically and how to translate my old posts from
 Quarto to Org-mode ([[https://pandoc.org][Pandoc]]) but that will give me something to focus on!
 
-I'd like to get [[https://github.com/idlip/hakimacs][Hakimacs]] working.
+I'd like to get [[https://github.com/idlip/hakimacs][Hakimacs]] working, its a Hugo theme that makes the page look like Emacs!
 
 + [[http://yummymelon.com/devnull/beautifying-org-html-export.html][nfdn: Beautifying Org HTML Export]]
 
@@ -6041,10 +6041,35 @@ pretty much always want this enabled across multiple modes. There may be some re
 [[https://github.com/emacsmirror/rainbow-mode][rainbow-mode]] is a minor mode that colourises colour names, whether they are hexadecimal or otherwise.
 
 #+NAME: code-rainbow-mode
-#+BEGIN_SRC emacs-lisp :tangle init.el
+#+BEGIN_SRC emacs-lisp :tangle no
 (use-package rainbow-mode
   :ensure t
   :hook (prog-mode . rainbow-mode))
+
+#+END_SRC
+
+*** colorful-mode
+<<sec:colorful-mode>>
+
+[[https://github.com/DevelopmentCool2449/colorful-mode][colorful-mode]] is an alternative to [[sec:rainbow-mode][rainbow-mode]] which seems more flexible. It integrates with LSP (example in docs are
+for Eglot config outside of [[sec:use-package][use-package]] so not sure yet if I've got this right!). Giving it a whirl, it's mostly
+eye-candy as I don't do enough work that needs colours to really justify using either package!
+
+#+NAME: code-colorful-mode
+#+BEGIN_SRC emacs-lisp :tangle init.el
+(use-package colorful-mode
+  :diminish
+  :ensure
+  :custom
+  (colorful-use-indicator t)
+  (colorful-only-strings 'only-prog)
+  (css-fontify-colors nil)
+  :hook
+  (lsp-managed-mode . colorful-lsp-mode)
+  :config
+  (global-colorful-mode t)
+  (add-to-list 'global-colorful-modes 'helpful-mode))
+
 
 #+END_SRC
 
