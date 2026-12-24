@@ -2015,6 +2015,19 @@ things such as [[sec:org-roam][org-roam]] and [[sec:org-gtd][org-gtd]] have thei
 
 #+END_SRC
 
+**** org-agenda-notify
+<<sec:org-agenda-notify>>
+
+[[https://codeberg.org/strawburster/org-agenda-notify][org-agenda-notify]] not investigated this but leaving a section should I wish to return to it.
+
+#+NAME: code-org-agenda-notify
+#+BEGIN_SRC emacs-lisp :tangle no
+(use-package org-agenda-notify
+  :ensure t
+  :after (org-mode))
+
+#+END_SRC
+
 *** Org Tables
 <<sec:org-tables>>
 
