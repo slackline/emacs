@@ -921,6 +921,13 @@ Version 2015-07-27"
     (org-lint)))
 (add-hook 'after-save-hook 'ns/org-lint-on-save)
 
+(defun ns/copy-config-to-blog-hook ()
+  "If the buffer is ~config.org~ also write it to my blog."
+  (when (string-equal (buffer-file-name)
+                      (expand-file-name "~/.config/emacs/config.org"))
+    (write-region nil nil "~/work/git/codeberg/slackline/nshephard.dev/content/config.org")))
+(add-hook 'org-mode-hook (lambda () (add-hook 'after-save-hook #'ns/copy-config-to-blog-hook)))
+
 (defun ns/retrieve-url-at-point ()
   (interactive)
   (let* ((link-info (assoc :link (org-context)))
@@ -932,6 +939,9 @@ Version 2015-07-27"
       (string-match org-bracket-link-regexp text)
       (kill-new (substring text (match-beginning 1) (match-end 1))))))
 (define-key org-mode-map (kbd "s-c") #'ns/link-fast-copy)
+
+(use-package ox-rss
+  :ensure t)
 
 (use-package org-capture
   :ensure nil

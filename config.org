@@ -55,7 +55,7 @@ Feedback is welcome, please create an [[https://codeberg.org/slackline/emacs/iss
 Currently I use the built-in [[https://www.gnu.org/software/emacs/manual/html_mono/use-package.html][use-package]] and in re-writing this document have sought to adhere to the advice on [[https://batsov.com/articles/2025/04/17/using-use-package-the-right-way/][Using use-package the right way]].
 
 + Packages are either loaded immediately, when the package is first used (via autoloading) or can be deferred using the
-~:defer~ keyword. Some autoloading can be done in response to /triggers/ of certain events (i.e. ~:hook~).
+  ~:defer~ keyword. Some autoloading can be done in response to /triggers/ of certain events (i.e. ~:hook~).
 + Using either ~:config~ or ~:init~ will force a package to be loaded, regardless of whether you use ~:defer~ to delay
   loading. Instead the alternative ~:custom~ and ~:hook~ commands should be used.
 + ~:custom~ Avoids the need to prefix with ~setq~ (I think!).
@@ -64,24 +64,21 @@ The following table is constructed from the archived [[https://github.com/jwiegl
 it is now a core component of Emacs. use-package provides the [[https://www.gnu.org/software/emacs/manual/html_mono/use-package.html#Basic-Concepts][~use-package~ macro]] which simplifies configuration.
 
 
-| Option         | Description                                                                                                                                        | Example                                                                                                                                                                                |
-|----------------+----------------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [[https://github.com/jwiegley/use-package#getting-started][~:init~]]        | Execute code /before/ a package is loaded                                                                                                          | ~:init (setq foo-variable t)~                                                                                                                                                          |
-| ~:defer~       | Delay loading of package. Can be ~t~ but is rarely used, typically an integer /n/ is specified to load the package after that period of idle time. See [[https://www.jamescherti.com/emacs-startup-defer-use-package-performance/][this article]] for more info. | ~:defer t~ / ~:defer 30~                                                                                                                                                               |
-| ~:after~       | Load after another package has been loaded.                                                                                                        | ~:after org~                                                                                                                                                                           |
-| [[https://github.com/jwiegley/use-package#key-binding][~:bind~]]        | Key-bindings, plain or with a cons (~(desc . command)~)                                                                                            | ~:bind (("C-c k" . keychain-refresh-environment) ("C-c o h" . osm-home))~                                                                                                              |
-| [[https://github.com/jwiegley/use-package#key-binding][~:bind~]]        | With a cons the description will be shown why ~which-key~                                                                                          | ~:bind ("C-c k" ("Refresh keychain" . keychain-refresh-environment) "C-c o h" ("Open OSM at home" . osm-home))~                                                                        |
-| [[https://github.com/jwiegley/use-package#binding-to-keymaps][~:bind-keymap~]] | Binds a keymap to the given key chord.                                                                                                             | ~:bind ("s-p" . projectile-command-map)~ / ~:bind ("s-p" ("Projectile" . projectile-command-map))~ (untested)                                                                         |
-| ~:map~         | Within a ~:bind~ you can provide the mapping and modify key
-maps.                                                                                  | ~:bind (:map
-projectile-command-map ("s-p p" . projectile-switch-project))~ / ~:bind (:map projectile-command-map ("s-p p" ("Switch
-project" . projectile-switch-project)))~ (untested) |
-| [[https://github.com/jwiegley/use-package#getting-started][~:config~]]      | Executes code /after/ a package is loaded. Note that using this forces loading of the package.                                                     |                                                                                                                                                                                        |
-| ~:commands~    | Creates autoloads for commands, deferring loading modules until they are used.                                                                     |                                                                                                                                                                                        |
-| ~:custom~      | Alternative option for customising package, preferable over ~:config~.                                                                             |                                                                                                                                                                                        |
-| [[https://www.gnu.org/software/emacs/manual/html_mono/use-package.html#Conditional-loading][~:if~]]          | Conditionally load packages.                                                                                                                       |                                                                                                                                                                                        |
-| ~:hook~        | Define hooks associated with the package.                                                                                                          |                                                                                                                                                                                        |
-| ~:ensure~      | Makes sure a package is loaded (eventually). Should be avoided with built-in packages as it may force downloading of newer version.                |                                                                                                                                                                                        |
+| Option         | Description                                                                                                                                                                        | Example                                                                                                         |
+|----------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------|
+| [[https://github.com/jwiegley/use-package#getting-started][~:init~]]        | Execute code /before/ a package is loaded                                                                                                                                          | ~:init (setq foo-variable t)~                                                                                   |
+| ~:defer~       | Delay loading of package. Can be ~t~ but is rarely used, typically an integer /n/ is specified to load the package after that period of idle time. See [[https://www.jamescherti.com/emacs-startup-defer-use-package-performance/][this article]] for more info. | ~:defer t~ / ~:defer 30~                                                                                        |
+| ~:after~       | Load after another package has been loaded.                                                                                                                                        | ~:after org~                                                                                                    |
+| [[https://github.com/jwiegley/use-package#key-binding][~:bind~]]        | Key-bindings, plain or with a cons (~(desc . command)~)                                                                                                                            | ~:bind (("C-c k" . keychain-refresh-environment) ("C-c o h" . osm-home))~                                       |
+| [[https://github.com/jwiegley/use-package#key-binding][~:bind~]]        | With a cons the description will be shown why ~which-key~                                                                                                                          | ~:bind ("C-c k" ("Refresh keychain" . keychain-refresh-environment) "C-c o h" ("Open OSM at home" . osm-home))~ |
+| [[https://github.com/jwiegley/use-package#binding-to-keymaps][~:bind-keymap~]] | Binds a keymap to the given key chord.                                                                                                                                             | ~:bind ("s-p" . projectile-command-map)~ / ~:bind ("s-p" ("Projectile" . projectile-command-map))~ (untested)   |
+| ~:map~         | Within a ~:bind~ you can provide the mapping and modify key maps.                                                                                                                  |                                                                                                                 |
+| [[https://github.com/jwiegley/use-package#getting-started][~:config~]]      | Executes code /after/ a package is loaded. Note that using this forces loading of the package.                                                                                     |                                                                                                                 |
+| ~:commands~    | Creates autoloads for commands, deferring loading modules until they are used.                                                                                                     |                                                                                                                 |
+| ~:custom~      | Alternative option for customising package, preferable over ~:config~.                                                                                                             |                                                                                                                 |
+| [[https://www.gnu.org/software/emacs/manual/html_mono/use-package.html#Conditional-loading][~:if~]]          | Conditionally load packages.                                                                                                                                                       |                                                                                                                 |
+| ~:hook~        | Define hooks associated with the package.                                                                                                                                          | ~:hook (latex-mode . auto-fill-mode)~                                                                           |
+| ~:ensure~      | Makes sure a package is loaded (eventually). Should be avoided with built-in packages as it may force downloading of newer version.                                                |                                                                                                                 |
 
 ** Hooks
 
@@ -2452,6 +2449,28 @@ configured for [[sec:org-mode][org-mode]] so that this file is both tangled and 
 
 #+END_SRC
 
+I also wanted to be able to save my ~config.org~ (i.e. this file!) in both the location it is used /and/ to my org blog
+repo which underpins [[https://nshephard.dev][nshephard.dev]]. I'm not the first person to
+want to achieve this and I found a useful answer on [[https://stackoverflow.com/a/1943337/1444043][Stackoverflow]], but as the documentation for ~local-write-file-hooks~
+indicates this is obsolete (since 22.1) and instead we should use [[help:write-file-functions][~write-file-functions~]] which is a list of functions to
+be called before saving a buffer to a file. But I already have the above examples of how to do something if we are
+working on ~config.org~
+
+The official documentation has [[https://www.gnu.org/software/emacs/manual/html_node/elisp/Writing-to-Files.html][Writing to Files]] and I realised I actually have two options, I can copy the config as
+~.org~ or, because I tangle to ~.html~ on saving, I can copy the file over. Both present problems though as I have a up
+until now used a theme in my header ([[https://github.com/fniessen/org-html-themes][ReadTheOrg]]) which would probably mess with the style/theme of the blog.
+
+#+NAME: copy-config-on-save
+#+BEGIN_SRC emacs-lisp :tangle init.el
+(defun ns/copy-config-to-blog-hook ()
+  "If the buffer is ~config.org~ also write it to my blog."
+  (when (string-equal (buffer-file-name)
+                      (expand-file-name "~/.config/emacs/config.org"))
+    (write-region nil nil "~/work/git/codeberg/slackline/nshephard.dev/content/config.org")))
+(add-hook 'org-mode-hook (lambda () (add-hook 'after-save-hook #'ns/copy-config-to-blog-hook)))
+
+#+END_SRC
+
 **** Markdown to Org mode
 <<sec:markdown-to-org>>
 
@@ -2525,7 +2544,8 @@ what I was after which I found from a post by [[https://emacs.stackexchange.com/
 ** Org Export
 <<sec:org-export>>
 
-Org can export to many formats, including HTML, making it an excellent choice for static site generation.
+Org has built-in functionality to export to many formats, including [[sec:ox-publish][HTML]], making it an excellent choice for static site
+generation. For an overview of all functionality that is built-in see [[https://orgmode.org/worg/exporters/ox-overview.html][The New Org-mode Exporter Framework]].
 
 I wanted to move my blog from [[https://quarto.org][Quarto]] to a more Emacs centric system which had to be literate (as I write various bits of
 code) but also extend it to have other sections such as a copy of this literate configuration. ~org-grimoire~ looks like
@@ -2537,6 +2557,45 @@ Quarto to Org-mode ([[https://pandoc.org][Pandoc]]) but that will give me someth
 I'd like to get [[https://github.com/idlip/hakimacs][Hakimacs]] working, its a Hugo theme that makes the page look like Emacs!
 
 + [[http://yummymelon.com/devnull/beautifying-org-html-export.html][nfdn: Beautifying Org HTML Export]]
+
+*** ox-publish
+<<sec:ox-publish>>
+
+[[https://orgmode.org/manual/Publishing.html][ox-publish]] is a built-in exporter from [[sec:org-mode][Orgmode]] to HTML. It is centered around the variable ~org-publish-project-alist~
+which contains a list of sites to publish, each of which has a ~name~ and then various properties (~:<property-name>~).
+
+#+NAME: code-ox-publish
+#+BEGIN_SRC emacs-lisp :tangle no
+(add-to-list
+  'org-publish-project-alist
+  '("homepage_rss"
+    ;; :auto-sitemap t
+    ;; :sitemap-filename "content/sitemap.org"
+    :base-directory "~/work/git/codeberg/slackline/nshephard.dev/"
+    :base-extension "org"
+    :rss-image-url "https://nshephard.dev/images/"
+    :html-link-home "https://nshephard.dev/"
+    :html-link-use-abs-url t
+    :rss-extension "xml"
+    :publishing-directory "/home/neil/work/git/codeberg/slackline/nshephard.dev/public/"
+    :publishing-function (org-rss-publish-to-rss)
+    :section-numbers nil
+    :exclude ("about.org" "index.org" "config.org")
+    :include (".*")
+    :table-of-contents nil))
+
+#+END_SRC
+
+*** ox-rss
+<<sec:ox-rss>>
+
+[[https://github.com/bhwdev/ox-rss][ox-rss]] adds an RSS feed when publishing using [[sec:ox-publish][ox-publish]].
+#+NAME: code-ox-rss
+#+BEGIN_SRC emacs-lisp :tangle init.el
+(use-package ox-rss
+  :ensure t)
+
+#+END_SRC
 
 *** Org Grimoire
 <<sec:org-grimoire>>
@@ -3466,8 +3525,8 @@ A useful article from one of the authors is [[https://rahuljuliato.com/posts/mar
 **** as-org
 <<sec:as-org>>
 
-[[https://github.com/agzam/as-org.el][as-org]] allows editing of [[sec:markdown][Markdown]] files in [[sec:orgmode][Orgmode]]. From a ~.md~ file run ~M-x as-org~ and a mirror buffer will open up
-allowing you to edit the same text in [[sec:orgmode][Orgmode]]. When done commit back (~C-c C-c~) and the changes are converted to
+[[https://github.com/agzam/as-org.el][as-org]] allows editing of [[sec:markdown][Markdown]] files in [[sec:org-mode][Orgmode]]. From a ~.md~ file run ~M-x as-org~ and a mirror buffer will open up
+allowing you to edit the same text in [[sec:org-mode][Orgmode]]. When done commit back (~C-c C-c~) and the changes are converted to
 Markdown.
 
 Depends on [[sec:treesitter][Treesitter]] and requires the ~markdown~ and ~markdown-inline~ grammars which can be installed after the
@@ -6476,6 +6535,7 @@ Debugger entered--Lisp error: (cl-no-applicable-method seq-empty-p nil)
   funcall-interactively(find-file "~/.config/emacs/init.el" t)
   command-execute(find-file)
 #+END_EXAMPLE
+
 **** WONT-DO Buffer guardian
 
 [[https://github.com/emacsmirror/buffer-guardian][buffer-guardian]]I think this might be causing some problems with my configuration editing, although I also see...
@@ -6519,9 +6579,10 @@ Virtual environment via ~direnv~ does not appear to be correctly loaded and bein
 
 Mostly seems to be working but...
 
-**** TODO Org-mode
+**** DONE Org-mode
+CLOSED: [2026-12-25 Fri 06:32]
 
-+ [ ] ~ltex-lsp-plus~ isn't loaded for ~.org~ files (or ~.md~).
++ [X] ~ltex-lsp-plus~ isn't loaded for ~.org~ files (or ~.md~).
 
 **** TODO R Air
 
