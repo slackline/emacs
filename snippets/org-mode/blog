@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: blog
+# key: blog
+# expand-env: ((yas-indent-line 'fixed))
+# group: org-mode
+# --
+#+TITLE: ${1:title}
+#+DATE: `(format-date-time "%Y-%d-%m %H:%M")`
+#+DESCRIPTION: ${2:description}
+#+FILETAGS: :${3:tags}:
