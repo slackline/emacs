@@ -3,6 +3,10 @@
 #+OPTIONS: toc:2 num:nil
 #+SETUPFILE: ./theme-readtheorg.setup
 
+#+BEGIN_EXPORT HTML
+<a rel="me" href="https://mastodon.social/@slackline">Mastodon</a>
+#+END_EXPORT
+
 #+NAME: code-search-options
 #+BEGIN_SRC org :tangle no
 {{{enable-search}}}
