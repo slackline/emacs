@@ -2561,6 +2561,7 @@ Quarto to Org-mode ([[https://pandoc.org][Pandoc]]) but that will give me someth
 I'd like to get [[https://github.com/idlip/hakimacs][Hakimacs]] working, its a Hugo theme that makes the page look like Emacs!
 
 + [[http://yummymelon.com/devnull/beautifying-org-html-export.html][nfdn: Beautifying Org HTML Export]]
++ [[https://edwardtufte.github.io/tufte-css/][Tufte CSS]] ([[https://github.com/edwardtufte/tufte-css][edwardtufte/tufte-css: Style your webpage like Edward Tufte’s handouts.]])
 
 *** ox-publish
 <<sec:ox-publish>>
@@ -2569,24 +2570,38 @@ I'd like to get [[https://github.com/idlip/hakimacs][Hakimacs]] working, its a H
 which contains a list of sites to publish, each of which has a ~name~ and then various properties (~:<property-name>~).
 
 #+NAME: code-ox-publish
-#+BEGIN_SRC emacs-lisp :tangle no
+#+BEGIN_SRC emacs-lisp :tangle init.el
 (add-to-list
-  'org-publish-project-alist
-  '("homepage_rss"
-    ;; :auto-sitemap t
-    ;; :sitemap-filename "content/sitemap.org"
-    :base-directory "~/work/git/codeberg/slackline/nshephard.dev/"
-    :base-extension "org"
-    :rss-image-url "https://nshephard.dev/images/"
-    :html-link-home "https://nshephard.dev/"
-    :html-link-use-abs-url t
-    :rss-extension "xml"
-    :publishing-directory "/home/neil/work/git/codeberg/slackline/nshephard.dev/public/"
-    :publishing-function (org-rss-publish-to-rss)
-    :section-numbers nil
-    :exclude ("about.org" "index.org" "config.org")
-    :include (".*")
-    :table-of-contents nil))
+ 'org-publish-project-alist
+ '("homepage_rss"
+   ;; :auto-sitemap t
+   ;; :sitemap-filename "content/sitemap.org"
+   :base-directory "~/work/git/codeberg/slackline/nshephard.dev/"
+   :base-extension "org"
+   :rss-image-url "https://nshephard.dev/images/"
+   :html-link-home "https://nshephard.dev/"
+   :html-link-use-abs-url t
+   :rss-extension "xml"
+   :publishing-directory "/home/neil/work/git/codeberg/slackline/nshephard.dev/public/"
+   :publishing-function (org-rss-publish-to-rss)
+   :section-numbers nil
+   :exclude "\\(?:about\\.org\\|index\\.org\\|config\\.org\\)"
+   ;; :exclude '("about.org" "index.org" "config.org")
+   :include (".*")
+   :table-of-contents nil))
+
+#+END_SRC
+
+*** ox-tufte
+<<sec:ox-tufte>>
+
+[[https://github.com/ox-tufte/ox-tufte][ox-tufte]] ensures the HTML generated when publishing fits with the assumptions of [[https://edwardtufte.github.io/tufte-css/][tufte-css]].
+
+#+NAME: code-ox-tufte
+#+BEGIN_SRC emacs-lisp :tangle init.el
+(use-package ox-tufte
+  :ensure t
+  :after (org-mode))
 
 #+END_SRC
 
@@ -2597,7 +2612,8 @@ which contains a list of sites to publish, each of which has a ~name~ and then v
 #+NAME: code-ox-rss
 #+BEGIN_SRC emacs-lisp :tangle init.el
 (use-package ox-rss
-  :ensure t)
+  :ensure t
+  :config (require 'ox-icalendar))
 
 #+END_SRC
 

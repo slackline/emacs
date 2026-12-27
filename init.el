@@ -940,8 +940,32 @@ Version 2015-07-27"
       (kill-new (substring text (match-beginning 1) (match-end 1))))))
 (define-key org-mode-map (kbd "s-c") #'ns/link-fast-copy)
 
+(add-to-list
+ 'org-publish-project-alist
+ '("homepage_rss"
+   ;; :auto-sitemap t
+   ;; :sitemap-filename "content/sitemap.org"
+   :base-directory "~/work/git/codeberg/slackline/nshephard.dev/"
+   :base-extension "org"
+   :rss-image-url "https://nshephard.dev/images/"
+   :html-link-home "https://nshephard.dev/"
+   :html-link-use-abs-url t
+   :rss-extension "xml"
+   :publishing-directory "/home/neil/work/git/codeberg/slackline/nshephard.dev/public/"
+   :publishing-function (org-rss-publish-to-rss)
+   :section-numbers nil
+   :exclude "\\(?:about\\.org\\|index\\.org\\|config\\.org\\)"
+   ;; :exclude '("about.org" "index.org" "config.org")
+   :include (".*")
+   :table-of-contents nil))
+
+(use-package ox-tufte
+  :ensure t
+  :after (org-mode))
+
 (use-package ox-rss
-  :ensure t)
+  :ensure t
+  :config (require 'ox-icalendar))
 
 (use-package org-capture
   :ensure nil
