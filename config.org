@@ -483,6 +483,26 @@ bars.
 I came across a neat way of showing a random item from Emacs news in a post by [[https://www.alcarney.me/blog/2026/emacs-tip-of-the-day/][Alex Carney]]. Haven't yet tried this and
 not sure how useful it will be as I typically start Emacs in daemon mode and jump straight into doing something.
 
+** Dired
+
+A good [[https://pablomurad.com/dired-in-depth/][Dired in depth: the file manager inside Emacs]] by Pablo Murad.
+
+#+NAME: code-dired
+#+BEGIN_SRC emacs-lisp :tangle init.el
+(require 'dired-x)  ; built-in
+
+(setq dired-listing-switches "-alh --group-directories-first"
+      dired-dwim-target t                       ; suggest the other window's folder
+      dired-recursive-copies 'always            ; don't ask for each folder
+      dired-recursive-deletes 'top              ; ask once for a folder, then go
+      dired-kill-when-opening-new-dired-buffer t ; one buffer, not fifty
+      dired-auto-revert-buffer t                ; refresh when revisiting
+      dired-create-destination-dirs 'ask        ; offer to create missing folders
+      ;; delete-by-moving-to-trash t               ; D goes to the trash
+      wdired-allow-to-change-permissions t)
+(add-hook 'dired-mode-hook #'dired-hide-details-mode)
+#+END_SRC
+
 ** SSH Agency
 <<sec:ssh-agency>>
 
@@ -6440,6 +6460,10 @@ Codeberg Pages once I've sussed those out).
 + [[https://rossabaker.com/blog/underappreciated-emacs-built-ins/][Ross A. Baker: Underappreciated Emacs built-ins]]
 + [[https://www.rahuljuliato.com/posts/emacs-31-around-the-corner][Emacs 31 Is Around the Corner: The Changes I'm Already Daily Driving | Rahul's Blog]]
 + [[https://s.conao3.com/blog/2026/26ed0f][Seven fun new features in Emacs 31, shown in screenshots - Conao3 Notes]]
+
+** Dired
+
++ [[https://pablomurad.com/dired-in-depth/][Dired in depth: the file manager inside Emacs · Pablo Murad]]
 
 ** Performance
 

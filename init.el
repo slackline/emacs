@@ -162,6 +162,19 @@
   (recentf-mode t)
   (global-auto-revert-mode t))
 
+(require 'dired-x)  ; built-in
+
+(setq dired-listing-switches "-alh --group-directories-first"
+      dired-dwim-target t                       ; suggest the other window's folder
+      dired-recursive-copies 'always            ; don't ask for each folder
+      dired-recursive-deletes 'top              ; ask once for a folder, then go
+      dired-kill-when-opening-new-dired-buffer t ; one buffer, not fifty
+      dired-auto-revert-buffer t                ; refresh when revisiting
+      dired-create-destination-dirs 'ask        ; offer to create missing folders
+      ;; delete-by-moving-to-trash t               ; D goes to the trash
+      wdired-allow-to-change-permissions t)
+(add-hook 'dired-mode-hook #'dired-hide-details-mode)
+
 (use-package ssh-agency
   :ensure t
   :custom (ssh-agency-keys '("~/.ssh/id_ed25519" "~/.ssh/haldane_ed25519")))
