@@ -1788,15 +1788,28 @@ menu and follow your nose from there.
 <<sec:pr-review>>
 
 [[https://github.com/blahgeek/emacs-pr-review][pr-review]] aids with reviewing pull-requests on GitHub. I don't use it much, in fact I can't recall ever using it so its
-currently not included.
-
-Not currently tangled.
+currently not  tangled.
 
 #+NAME: code-pr-review
 #+BEGIN_SRC emacs-lisp :tangle no
 (use-package pr-review
   :ensure t
   :after (ghub))
+
+#+END_SRC
+
+** prrr
+<<sec:prrr>>
+
+[[https://github.com/whargrove/prrr][prrr]] sits on top of [[sec:magit][Magit]] and [[sec:forge][Forge]] and gives an overview of pull request reviews that are required or authored.
+
+Not currently tangled.
+
+#+NAME: code-prrr
+#+BEGIN_SRC emacs-lisp :tangle no
+(use-package prrr
+  :ensure t
+  :after (forge))
 
 #+END_SRC
 
