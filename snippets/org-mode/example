@@ -2,7 +2,8 @@
 # name: example block with caption
 # key: <e
 # --
-#+CAPTION: $1
-#+begin_example$2
-$0
+#+CAPTION: ${1:caption}
+#+NAME: ${2:name}
+#+BEGIN_EXAMPLE ${3:language}
+${4:code}
 #+end_example
