@@ -5,6 +5,6 @@
 # group: org-mode
 # --
 #+TITLE: ${1:title}
-#+DATE: `(format-time-string "%Y-%d-%m %H:%M")`
+#+DATE: `(format-time-string "<%Y-%d-%m %a %H:%M>")`
 #+DESCRIPTION: ${2:description}
 #+FILETAGS: :${3:tags}:
